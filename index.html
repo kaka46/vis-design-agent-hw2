@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可视化设计 Agent · 四种角色，四套有理有据的界面</title>
+<style>
+:root{--ink:#142531;--muted:#5f7179;--paper:#f4efe3;--card:#fffdf7;--line:#d9d0bd;--accent:#b5582c;--teal:#17686c}
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);line-height:1.75;background:radial-gradient(900px 480px at 93% 0%,rgba(209,158,104,.17),transparent 72%),radial-gradient(700px 450px at 0% 32%,rgba(32,125,121,.09),transparent 72%),var(--paper);min-height:100vh}
+.wrap{max-width:1260px;margin:0 auto;padding:54px 24px 64px}.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:27px;margin-bottom:27px}.brand{font:700 12px Consolas,monospace;letter-spacing:.17em;color:var(--accent);margin-bottom:12px}.brand:before{content:"";display:inline-block;width:27px;height:2px;background:var(--accent);vertical-align:middle;margin-right:9px}
+h1{font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;font-weight:900;font-size:clamp(38px,5.6vw,73px);letter-spacing:-.045em;line-height:1.15;margin:0 0 15px}.lead{font-size:16px;color:var(--muted);max-width:790px;margin:0}.meta{font:600 11px Consolas,"Microsoft YaHei",sans-serif;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.9}.meta b{color:var(--teal)}
+.principle{display:flex;gap:10px;flex-wrap:wrap;margin:21px 0 27px}.principle span{border:1px solid var(--line);background:rgba(255,253,247,.6);border-radius:999px;padding:6px 13px;font-size:12px;color:#455861}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+a.card{display:flex;flex-direction:column;min-height:300px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px 27px 23px;text-decoration:none;color:inherit;box-shadow:0 15px 38px rgba(50,44,29,.07);transition:transform .22s,box-shadow .22s,border-color .22s;position:relative;overflow:hidden}
+a.card:hover,a.card:focus-visible{transform:translateY(-5px);box-shadow:0 23px 48px rgba(50,44,29,.14);border-color:#b8ad96;outline:none}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:var(--tone)}
+.num{font:700 12px Consolas,"Bahnschrift",monospace;letter-spacing:.09em;color:var(--tone);margin-bottom:9px}.role{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+h2{font-size:26px;line-height:1.35;letter-spacing:-.025em;margin:0 0 9px;font-weight:800}.desc{font-size:13.3px;color:var(--muted);margin:0 0 16px;flex:1}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tag{font-size:10.5px;border-radius:6px;padding:3px 7px;background:#f3eddf;color:#5d665f;border:1px solid #e3d9c3}
+.go{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8dfcd;padding-top:12px;font-size:12.2px;color:var(--tone);font-weight:700}.go span:last-child{font-size:19px;transition:transform .2s}.card:hover .go span:last-child{transform:translateX(4px)}
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:11.7px;line-height:1.8}.footer b{color:#40545c}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.top{display:block}.meta{text-align:left;margin-top:14px;white-space:normal}.wrap{padding:32px 16px 45px}a.card{padding:22px 20px}.principle{gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">VISUAL DESIGN AGENT / 可视化设计 Agent</div><h1>同一天的市场，<br>四种人需要四套界面。</h1><p class="lead">这不是四个换皮的股票看板。先问角色、决策、数据范围、场景与专业程度，再按课程理论把任务、图形、交互与叙事分别设计。每页保留可逐条核对的理由卡、真实数据来源与局限。</p></div>
+    <div class="meta"><b>deepseek-flash · DeepSeek Harness</b><br>stock-vis-designer v1.2 · 37条规则 / 7模块<br>行情截至 2026-12-25 收盘 · 抓取 2026-12-27 21:46</div>
+  </header>
+  <div class="principle"><span>① 先问后画</span><span>② What–Why–How 确认</span><span>③ 编码与颜色有出处</span><span>④ 刷选真实联动</span><span>⑤ 误导清单自查与回环</span><span>⑥ 缺失数据不编造</span></div>
+  <main class="grid">
+    <a class="card" style="--tone:#2a8fbc" href="securities.html"><div class="num">ROLE 01 · 证券公司</div><div class="role">经纪业务总部 · 盘后风险监测 · 桌面大屏</div><h2>市场风险监测台</h2><p class="desc">先看 5,216 只股票里有多少在跌，再用面积与涨跌定位前100龙头的行业风险集中处，最后把指数放回时间轴。</p><div class="tags"><span class="tag">行业树图</span><span class="tag">全市场分布</span><span class="tag">时间刷选</span><span class="tag">深色专业桌面</span></div><div class="go"><span>进入角色方案 →</span><span>↗</span></div></a>
+    <a class="card" style="--tone:#d18817" href="quant.html"><div class="num">ROLE 02 · 量化研究员</div><div class="role">验证与筛选 · 统计严谨可复现 · 读者驱动</div><h2>横截面风险—收益探索</h2><p class="desc">在风险—收益平面自己圈出股票池，等权组合的净值、回撤、收益分布与相关结构即时重算，不预设立场。</p><div class="tags"><span class="tag">135只研究池</span><span class="tag">矩形刷选</span><span class="tag">样本内回测</span><span class="tag">相关矩阵</span></div><div class="go"><span>进入角色方案 →</span><span>↗</span></div></a>
+    <a class="card" style="--tone:#176f70" href="retail.html"><div class="num">ROLE 03 · 普通股民</div><div class="role">持有半年纠结是否卖出 · 手机竖屏 · 作者驱动</div><h2>持有人的一页纸</h2><p class="desc">先说事实：近6个月宁德时代累计下跌48.5%，最大回撤50.6%。再把窗口交给读者自己拖选。不给买卖结论。</p><div class="tags"><span class="tag">自选股比较</span><span class="tag">注释价格路径</span><span class="tag">风险摘要联动</span><span class="tag">390px实测</span></div><div class="go"><span>进入角色方案 →</span><span>↗</span></div></a>
+    <a class="card" style="--tone:#b5582c" href="journalist.html"><div class="num">ROLE 04 · 财经记者</div><div class="role">向公众解释12月25日收盘 · 编辑式数据故事</div><h2>主要指数收跌，超八成个股下跌</h2><p class="desc">上涨712只，下跌4,449只。从家数到分布，再把四个指数放回一年。作者先把问题讲清，读者可拖动时间检验。</p><div class="tags"><span class="tag">家数堆叠条</span><span class="tag">涨跌幅分布</span><span class="tag">起点=100</span><span class="tag">编辑注记</span></div><div class="go"><span>进入角色方案 →</span><span>↗</span></div></a>
+  </main>
+  <footer class="footer"><div><b>数据：</b>腾讯财经公开行情接口（快照/前复权日线）。全市场为 2026-12-25 有成交的沪深A股，不含北交所/B股。<br><b>声明：</b>课程可视化设计演示，非新闻报道、非投资建议、非收益承诺。四角色用户为模拟画像。</div><div><b>页面：</b>每个角色单个自包含 HTML · ECharts 5.6.0 内嵌 · 无自建服务器 · 可离线直接打开</div></footer>
+</div>
+</body></html>
