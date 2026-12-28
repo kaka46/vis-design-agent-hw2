@@ -85,7 +85,7 @@ h1{font-size:clamp(34px,4.1vw,58px);line-height:1.12;letter-spacing:-.035em;marg
       <h1>横截面风险—收益探索</h1>
       <p class="hero-lead">不预设“好股票”，先在风险—收益平面看整个研究池，再用矩形刷选圈出一个子集；右侧等权组合净值、收益分布与相关矩阵同步重算。读者驱动、可复现，保留方法边界与统计口径。</p>
     </div>
-    <div class="protocol"><strong>研究协议 · 固定快照</strong>池：<span class="mono">2026-12-25</span> 总市值前150中满足观测门槛的 <b>135只</b><br>窗：<span class="mono">2025-12-16 → 2026-12-25</span> · 250个交易日<br>价格：前复权日线 · 基准：沪深300 · 当日等权再平衡</div>
+    <div class="protocol"><strong>研究协议 · 固定快照</strong>池：<span class="mono">2026-12-25</span> 总市值前150中满足观测门槛的 <b>135只</b><br>窗：<span class="mono">2025-12-16 → 2026-12-25</span> · 250个交易日<br>价格：前复权日线 · 基准：沪深300<b>价格指数</b> · 当日等权再平衡</div>
   </section>
 
   <div class="status-row"><div class="left"><span class="status-dot"></span><span id="selectionStatus">当前样本：<b>全部 135 只</b> · 等权组合</span><span>｜</span><span>刷选后仅有色子集参与右侧组合，不改变原始数据</span></div><button type="button" class="pill-btn small" id="resetSelection">清除刷选 · 恢复全部</button></div>
@@ -134,7 +134,7 @@ h1{font-size:clamp(34px,4.1vw,58px);line-height:1.12;letter-spacing:-.035em;marg
   </section>
 
   <footer class="sourcebar">
-    <div><b>数据与可复现口径：</b>行情来自腾讯财经公开接口；全市场快照抓取于 <b>2026-12-27 21:46:01 +08:00</b>，日线窗口截至 <b>2026-12-25 收盘</b>，数据源前复权。研究池按快照总市值前150、观测数≥450且窗首有价格筛选；为防新股/长期停牌偏差剔除15只，最终135只。收益与回撤由冻结的前复权收盘价确定性计算。</div>
+    <div><b>数据与可复现口径：</b>行情来自腾讯财经公开接口；全市场快照抓取于 <b>2026-12-27 21:46:01 +08:00</b>，日线窗口截至 <b>2026-12-25 收盘</b>，数据源前复权。研究池按快照总市值前150、观测数≥450且窗首有价格筛选；为防新股/长期停牌偏差剔除15只，最终135只。收益与回撤由冻结的前复权收盘价确定性计算。<b>口径提醒：</b>沪深300为价格指数，不含成分股现金分红的再投资收益；个股用前复权收盘，组合为日度等权模拟，三者不是同一总回报口径，比较只作课程样本内描述。</div>
     <div><b>用途：</b>仅课程演示，不构成投资建议、收益承诺或可交易策略。所有净值均为样本内历史模拟。</div>
   </footer>
 </main>
@@ -154,7 +154,7 @@ h1{font-size:clamp(34px,4.1vw,58px);line-height:1.12;letter-spacing:-.035em;marg
     <dt>编码映射</dt><dd>x位置 ← 交易日；y位置 ← 归一化净值（起点100）；色相+直接图例 ← 组合/基准身份；组合线加面积仅作追踪，不另编码数值。</dd>
     <dt>交互</dt><dd>由VIEW 01刷选实时重算组合并更新；同日同尺度绘制基准；统计卡同步回报、回撤、波动率（Connect/Abstract）。<span class="rule-chip">R31</span><span class="rule-chip">R33</span></dd>
     <dt>理由</dt><dd>不同量纲的净值先指数化到共同起点，避免双Y轴；位置看趋势，提供基准与区间上下文；把回撤与波动放回同一决策过程。<span class="rule-chip">R03</span><span class="rule-chip">R07</span><span class="rule-chip">R20</span><span class="rule-chip">R23</span><span class="rule-chip">R24</span></dd>
-    <dt>弱化/隐藏</dt><dd>忽略成本、税费、滑点、冲击、流动性与容量；日度等权再平衡未必可交易；只给期末路径，不构成策略收益承诺，不展示单只贡献归因。</dd>
+    <dt>弱化/隐藏</dt><dd>忽略成本、税费、滑点、冲击、流动性与容量；日度等权再平衡未必可交易；只给期末路径，不构成策略收益承诺，不展示单只贡献归因。基准沪深300是价格指数而非全收益指数，不含分红再投资；与前复权个股、模拟组合并非同一回报口径。</dd>
   </dl></div>
   <div class="r-card"><h3><span>VIEW 03</span>组合日收益直方图</h3><dl>
     <dt>图表类型</dt><dd>等宽分箱计数直方图，零基线柱高表示天数。</dd>
@@ -333,9 +333,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     $('dailyStd').textContent = (pf.sd * 100).toFixed(3) + '%'; $('winRate').textContent = (pf.winRate * 100).toFixed(1) + '%';
     charts.hist.setOption({
       animationDuration: 320, textStyle: { fontFamily: FONT, color: ink },
-      grid: { left: 48, right: 16, top: 17, bottom: 38 },
+      grid: { left: 48, right: 16, top: 32, bottom: 38 },
       tooltip: { trigger: 'item', confine: true, backgroundColor: 'rgba(24,35,45,.96)', borderColor: 'rgba(255,255,255,.08)', padding: [8, 10], textStyle: { color: '#fffdf8', fontSize: 11.5 }, formatter: function (q) { const c = centers[q.dataIndex]; return '日收益 ' + (c - w / 2).toFixed(2) + '% ～ ' + (c + w / 2).toFixed(2) + '%<br><b>' + q.value + ' 天</b> · 占 ' + (q.value / T * 100).toFixed(1) + '%'; } },
-      xAxis: { type: 'category', data: centers.map((c, i) => { const step = Math.max(1, Math.ceil(bins / 8)); return i % step === 0 || i === bins - 1 ? (c >= 0 ? '+' : '') + c.toFixed(bound < 4 ? 1 : 0) + '%' : ''; }), axisTick: { show: false }, axisLine: { lineStyle: { color: line } }, axisLabel: { color: muted, fontSize: 10, interval: 0, margin: 10 } },
+      xAxis: { type: 'category', data: centers.map((c, i) => { const step = Math.max(1, Math.ceil(bins / 6)); return i % step === 0 ? (c >= 0 ? '+' : '') + c.toFixed(bound < 4 ? 1 : 0) + '%' : ''; }), axisTick: { show: false }, axisLine: { lineStyle: { color: line } }, axisLabel: { color: muted, fontSize: 10, interval: 0, margin: 10 } },
       yAxis: { type: 'value', name: '天数（天）', nameTextStyle: { color: muted, fontSize: 10.5 }, min: 0, splitNumber: 4, axisLabel: { color: muted, fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(45,62,72,.09)', type: 'dashed' } }, axisLine: { show: false } },
       series: [{ type: 'bar', data: counts, barCategoryGap: '18%', itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#2c8191' }, { offset: 1, color: 'rgba(44,129,145,.58)' }]), borderRadius: [3, 3, 0, 0] }, emphasis: { itemStyle: { color: '#b45f2c' } } }]
     }, true);
