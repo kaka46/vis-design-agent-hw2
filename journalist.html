@@ -29,7 +29,7 @@ h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap
 .byline{font-size:11px;color:var(--muted);letter-spacing:.035em;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.byline i{width:3px;height:3px;border-radius:50%;background:#a89d87;display:inline-block}
 .closing-stat{background:linear-gradient(155deg,#162b35,#1a4145);color:#fff9ed;padding:25px 25px 21px;border-radius:5px 23px 5px 23px;box-shadow:0 19px 40px rgba(21,43,51,.21);position:relative;overflow:hidden}
 .closing-stat:before{content:"收盘";position:absolute;right:-4px;top:-21px;font:900 92px SimSun,serif;color:rgba(255,255,255,.045);letter-spacing:-.1em}
-.closing-stat .small{font-size:11px;letter-spacing:.15em;color:#a8d4ca;font-weight:700}.closing-stat .huge{font:800 clamp(59px,6.5vw,91px)/1.05 "Bahnschrift",Georgia,sans-serif;letter-spacing:-.055em;color:#ffd4a2;margin:8px 0 7px}.closing-stat .cap{font-size:12.8px;color:#e9f1e9;line-height:1.7}.closing-stat .minor{margin-top:14px;padding-top:11px;border-top:1px solid rgba(255,255,255,.16);font:600 11.5px "Bahnschrift","Microsoft YaHei",sans-serif;color:#c4d9d1;display:flex;justify-content:flex-start;gap:6px 12px;flex-wrap:wrap}.closing-stat .minor span{white-space:nowrap}
+.closing-stat .small{font-size:11px;letter-spacing:.15em;color:#a8d4ca;font-weight:700}.closing-stat .huge{font:800 clamp(59px,6.5vw,91px)/1.05 "Bahnschrift",Georgia,sans-serif;letter-spacing:-.055em;color:#ffd4a2;margin:8px 0 7px}.closing-stat .cap{font-size:12.8px;color:#e9f1e9;line-height:1.7}.closing-stat .minor{margin-top:14px;padding-top:11px;border-top:1px solid rgba(255,255,255,.16);font:600 10px "Bahnschrift","Microsoft YaHei",sans-serif;color:#c4d9d1;display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;align-items:center;gap:3px;white-space:nowrap}.closing-stat .minor span{white-space:nowrap}
 .chapter{background:rgba(255,253,246,.78);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px 28px 21px;margin-top:16px;position:relative}
 .chapter-head{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;margin-bottom:9px}
 .chap-no{grid-row:1/3;font:italic 700 37px/1 Georgia,"Times New Roman",serif;color:var(--accent);letter-spacing:-.05em;padding-top:1px;min-width:42px}
@@ -37,7 +37,7 @@ h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap
 .deck{font-size:12.1px;color:var(--muted);margin:0;line-height:1.7}
 .prose{font-size:14px;line-height:1.95;color:var(--soft);margin:0 0 10px}.prose b{color:var(--ink)}.prose .hl{color:var(--accent2);font-weight:700}.prose .drop{float:left;font:900 44px/.95 Georgia,"Songti SC",serif;color:var(--accent);padding:5px 9px 0 0}
 .view-tag{display:inline-block;font:700 10px/1.3 Consolas,"Bahnschrift",monospace;letter-spacing:.08em;color:var(--teal);border:1px solid #a8cfc9;background:#eef5f0;padding:4px 7px;border-radius:5px;margin-bottom:2px}
-.chart{width:100%}.stack-chart{height:112px}.hist-chart{height:355px}.line-chart{height:394px}.linked-chart{height:278px}
+.chart{width:100%}.stack-chart{height:112px}.hist-chart{height:355px}.line-chart{height:394px}.linked-chart{height:232px}
 .stack-legend{display:flex;align-items:center;justify-content:center;gap:21px;flex-wrap:wrap;margin:3px 0 2px;font-size:11.5px;color:var(--soft)}.stack-legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .note-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
 .note{border-top:2px solid var(--tone,var(--accent));background:#f7f1e3;padding:10px 12px 10px;border-radius:0 0 7px 7px}.note .n{display:block;font:700 22px/1.25 "Bahnschrift","Microsoft YaHei",sans-serif;color:var(--tone,var(--accent));letter-spacing:-.015em}.note .t{display:block;font-size:11px;line-height:1.65;color:var(--muted);margin-top:2px}
@@ -49,6 +49,7 @@ h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap
 .linked-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.75fr);gap:24px;align-items:stretch}
 .linked-side{padding-left:23px;border-left:1px solid #ded5c1;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .linked-side h3{font-family:Georgia,"Songti SC",SimSun,serif;font-size:20px;line-height:1.4;margin:4px 0 2px;font-weight:900;letter-spacing:-.02em}
+.plain-sentence{font-size:12.2px;line-height:1.62;color:#2e4b50;background:#eef4ef;border-left:3px solid var(--teal);border-radius:0 7px 7px 0;padding:6px 9px;margin:4px 0 3px}
 .linked-side .deck{font-size:11.3px;margin-bottom:4px}.linked-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.meta{border:1px solid var(--line);background:#f8f1e3;border-radius:9px;padding:7px 9px;font-size:10px;color:var(--muted);line-height:1.45}.meta b{display:block;color:var(--ink);font:700 14px "Bahnschrift","Microsoft YaHei",sans-serif;margin-top:1px}
 .editor-note{margin-top:17px;border-left:4px solid var(--accent);background:rgba(180,88,46,.07);padding:15px 19px 15px 18px;border-radius:0 12px 12px 0;font-size:13px;line-height:1.85;color:var(--soft)}.editor-note b{color:var(--ink);font-family:Georgia,"Songti SC",SimSun,serif;font-size:15px}
 .sourcebar{margin-top:17px;padding-top:14px;border-top:1px solid #cfc5b1;font-size:11px;line-height:1.8;color:var(--muted);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.sourcebar div{max-width:790px}.sourcebar b{color:var(--soft)}.sourcebar code{font-family:Consolas,monospace;color:var(--accent2);font-size:10.6px}
@@ -109,21 +110,22 @@ h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap
 
     <section class="chapter" id="view-trend">
       <div class="chapter-head"><div class="chap-no">03</div><h2>把这一天放回一年：不同指数，并不同步</h2><p class="deck">四个主要指数 · 2025-12-16 收盘 = 100 · 最近250个交易日 · 前复权价格指数</p></div>
-      <p class="prose">单日截面像是照片，拉长到一年才看到路径。过去250个交易日，创业板指累计下跌 <b>28.73%</b>，深证成指下跌 <b>20.17%</b>，沪深300下跌 <b>13.22%</b>，上证指数下跌 <b>6.98%</b>。四条线起点同为100，避免不同点位量级造成的误读；同日收跌，但一年的回撤幅度并不相同。你可以拖动下图，换一个时间窗口，右侧会同步重算。</p>
+      <p class="prose">单日截面像是照片，拉长到一年才看到路径。过去250个交易日，创业板指累计下跌 <b>28.73%</b>，深证成指下跌 <b>20.17%</b>，沪深300下跌 <b>13.22%</b>，上证指数下跌 <b>6.98%</b>。读图可以更直白：<b>假设一年前四个指数都从100元出发，看今天各自变成了多少元。</b>这样不同点位量级也能放在同一把尺子上比较。同日收跌，但一年的回撤幅度并不相同；拖动下图换一个时间窗口，右侧会同步重算。</p>
       <div class="brush-area">
-        <div class="brush-tools"><div class="brush-hint"><i></i>按住折线图拖动，刷选任意区间</div><span class="badge" id="rangeBadge">起点=100 · 全区间</span><button type="button" class="pill-btn" id="resetRange">恢复近一年</button></div>
+        <div class="brush-tools"><div class="brush-hint"><i></i>按住折线图拖动，刷选任意区间</div><span class="badge" id="rangeBadge">假设一年前都是100元 · 全区间</span><button type="button" class="pill-btn" id="resetRange">恢复近一年</button></div>
         <div class="linked-grid">
-          <div><span class="view-tag">VIEW 03 · 归一化趋势</span><div id="lineChart" class="chart line-chart" role="img" aria-label="四个指数近一年归一化走势折线图，起点均为100，可拖动刷选。"></div></div>
+          <div><span class="view-tag">VIEW 03 · 从100元出发看趋势</span><div id="lineChart" class="chart line-chart" role="img" aria-label="四个指数近一年走势折线图，假设一年前均从100元出发，可拖动刷选。"></div></div>
           <aside class="linked-side">
             <span class="view-tag">VIEW 04 · 刷选联动</span>
             <h3 id="linkedTitle">全区间：创业板指表现最弱</h3>
+            <p class="plain-sentence" id="linkedSentence" aria-live="polite">假设一年前都从100元出发，四个指数都在下跌。</p>
             <p class="deck" id="linkedDeck">由左侧时间刷选联动 · 区间收益率（%），零基线</p>
             <div id="linkedChart" class="chart linked-chart" role="img" aria-label="所选区间四个主要指数收益率横向条形图。"></div>
             <div class="linked-meta"><span class="meta">所选区间<b id="metaDays">—</b></span><span class="meta">上证涨跌<b id="metaSSE">—</b></span><span class="meta">创业板指<b id="metaChi">—</b></span></div>
           </aside>
         </div>
       </div>
-      <p class="foot"><b>为什么归一化而不是画四条原始点位：</b>四个指数点位量级不同，直接放同一纵轴会让高点数指数主导；分别用不同 Y 轴又会制造任意比较。统一到起点 = 100 后，同一位置尺度比较百分比路径。指数为价格指数，不含股息总回报；历史区间不代表未来。</p>
+      <p class="foot"><b>为什么假设都从100元出发：</b>四个指数原始点位量级不同，直接放同一纵轴会让高点数指数主导；分别用不同 Y 轴又会制造任意比较。换成“假设一年前都是100元、现在变成多少”后，同一把尺子比较的是各自涨跌了多少。指数为价格指数，不含股息总回报；历史区间不代表未来。</p>
     </section>
 
     <aside class="editor-note"><b>编辑手记 · 作者驱动，但把探索权还给读者</b><br>这篇故事按“家数 → 个股跌幅分布 → 一年路径”的顺序收束问题，再开放时间刷选让读者自己比较。标题和导语只陈述数据能核对的事实。本次没有取得可核验的资金流、新闻或分析师数据，因此不编造当天涨跌的原因，也不预测后市；历史表现不构成投资建议。</aside>
@@ -152,8 +154,8 @@ h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap
     <dt>理由</dt><dd>分布回答“典型股票跌多少、尾部有多厚”，比单个指数更完整；计数柱零基线，中位数比均值稳健，右尾异常值保留并说明，不用断轴或删数据美化。<span class="rule-chip">R02</span><span class="rule-chip">R07</span><span class="rule-chip">R17</span><span class="rule-chip">R20</span><span class="rule-chip">R24</span><span class="rule-chip">R28</span></dd>
     <dt>弱化/隐藏</dt><dd>箱内精确值和个股身份；12个箱宽是编辑选择；极值右尾被合并到≥9.5%且包含首日无涨跌幅限制的新股，均值不能单独代表普通投资者体验。</dd>
   </dl></div>
-  <div class="r-card"><h3><span>VIEW 03</span>四指数归一化时间线</h3><dl>
-    <dt>图表类型</dt><dd>四序列共享坐标的归一化折线，支持区间刷选。</dd>
+  <div class="r-card"><h3><span>VIEW 03</span>四指数时间线（假设一年前都是100元）</h3><dl>
+    <dt>图表类型</dt><dd>四序列共享坐标的起点100折线，支持区间刷选。</dd>
     <dt>编码映射</dt><dd>横位置 ← 交易日；纵位置 ← 收盘点位/期初点位×100；色相+线型+直接图例 ← 四个指数身份（≤4类，色盲友好）；金色选区 ← 当前时间范围。</dd>
     <dt>交互</dt><dd>按住拖动刷选时间；范围徽标即时变化；右侧条形与三个摘要数字同步重算；可恢复近一年（Select/Filter/Connect）。图例可开关序列（Filter/Encode）。<span class="rule-chip">R29</span><span class="rule-chip">R31</span><span class="rule-chip">R32</span><span class="rule-chip">R33</span></dd>
     <dt>理由</dt><dd>先给时间上下文；不同点位先指数化到共同起点，避免多Y轴；四条身份线用有限且色盲友好色彩，悬停给精确值与日期；趋势用位置，刷选让读者检验作者的说法是否依赖特定窗口。<span class="rule-chip">R03</span><span class="rule-chip">R07</span><span class="rule-chip">R16</span><span class="rule-chip">R18</span><span class="rule-chip">R19</span><span class="rule-chip">R23</span><span class="rule-chip">R24</span><span class="rule-chip">R30</span><span class="rule-chip">R37</span></dd>
@@ -258,11 +260,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     const up = css('--up'), down = css('--down'), soft = css('--soft'), muted = css('--muted'), line = css('--line'), ink = css('--ink');
     if (!charts.hist) charts.hist = echarts.init($('histChart'), null, { renderer: 'canvas' });
     const hist = D.histogram, counts = hist.map(x => x.count), maxCount = Math.max(...counts), sum = counts.reduce((a, b) => a + b, 0);
+    const narrow = window.innerWidth < 700;
     charts.hist.setOption({
       animationDuration: 480, textStyle: { fontFamily: FONT, color: ink },
-      grid: { left: 59, right: 19, top: 37, bottom: 61 },
+      grid: { left: 59, right: 19, top: 37, bottom: narrow ? 84 : 61 },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: 'rgba(21,37,49,.96)', borderColor: 'rgba(255,255,255,.08)', padding: [9, 12], textStyle: { color: '#fffdf6', fontSize: 12 }, formatter: function (a) { const i = a[0].dataIndex; return '<b>' + hist[i].label + '</b><br>' + fmt.format(counts[i]) + ' 只 · 占 ' + (counts[i] / sum * 100).toFixed(1) + '%'; } },
-      xAxis: { type: 'category', data: hist.map(x => x.label), axisTick: { show: false }, axisLine: { lineStyle: { color: line } }, axisLabel: { color: soft, fontSize: 10.3, interval: 0, margin: 12 } },
+      xAxis: { type: 'category', data: hist.map(x => x.label), axisTick: { show: false }, axisLine: { lineStyle: { color: line } }, axisLabel: { color: soft, fontSize: narrow ? 9.6 : 10.3, interval: narrow ? 1 : 0, rotate: narrow ? 36 : 0, margin: narrow ? 10 : 12 } },
       yAxis: { type: 'value', name: '股票只数（只）', nameTextStyle: { color: muted, fontSize: 11, padding: [0, 0, 0, 8] }, min: 0, max: Math.ceil(maxCount / 200) * 200, splitNumber: 4, axisLabel: { color: muted, fontSize: 10.3 }, splitLine: { lineStyle: { color: 'rgba(47,55,55,.095)', type: 'dashed' } }, axisLine: { show: false } },
       series: [{ type: 'bar', barMaxWidth: 56, data: counts.map((v, i) => ({ value: v, itemStyle: { color: i < 6 ? down : up, opacity: i === 0 || i === 11 ? .8 : .9, borderRadius: i < 6 ? [0, 0, 4, 4] : [4, 4, 0, 0] } })), label: { show: true, position: 'top', color: soft, fontSize: 10.5, fontFamily: '"Bahnschrift","Microsoft YaHei",sans-serif', formatter: function (q) { return fmt.format(q.value); } } }]
     }, true);
@@ -289,10 +292,10 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       grid: { left: 57, right: 24, top: 47, bottom: 37 },
       legend: { top: 1, left: 0, data: KEYS.map(k => D.indices[k].name), icon: 'roundRect', itemWidth: 16, itemHeight: 3, itemGap: 17, textStyle: { color: css('--soft'), fontSize: 11.2 } },
       tooltip: { trigger: 'axis', confine: true, backgroundColor: 'rgba(21,37,49,.96)', borderColor: 'rgba(255,255,255,.08)', padding: [10, 12], textStyle: { color: '#fffdf6', fontSize: 11.8 }, axisPointer: { type: 'line', lineStyle: { color: '#9d9177', type: 'dashed' } }, formatter: function (arr) {
-        const ix = arr[0].dataIndex; return '<b>' + dates[ix] + '</b> <span style="opacity:.6">起点=100</span><br>' + arr.map(a => { const k = KEYS.find(k => D.indices[k].name === a.seriesName); return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + STYLES[k].color + ';margin-right:6px"></span>' + a.seriesName + ' 净值 <b>' + Number(a.value).toFixed(2) + '</b> <span style="opacity:.63">原点位 ' + fmt.format(raw[k][ix]) + '</span>'; }).join('<br>');
+        const ix = arr[0].dataIndex; return '<b>' + dates[ix] + '</b> <span style="opacity:.6">假设一年前=100元</span><br>' + arr.map(a => { const k = KEYS.find(k => D.indices[k].name === a.seriesName); return '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + STYLES[k].color + ';margin-right:6px"></span>' + a.seriesName + ' 变成 <b>' + Number(a.value).toFixed(2) + '元</b> <span style="opacity:.63">原点位 ' + fmt.format(raw[k][ix]) + '</span>'; }).join('<br>');
       } },
       xAxis: { type: 'category', boundaryGap: false, data: dates, axisLine: { lineStyle: { color: line } }, axisTick: { show: false }, axisLabel: { color: muted, fontSize: 10.3, margin: 11, formatter: function (v, i) { return i === 0 || i === dates.length - 1 || (v.slice(5, 7) === '01' && v.slice(8, 10) <= '05') || (v.slice(5, 7) === '07' && v.slice(8, 10) <= '05') ? v.slice(0, 7) : ''; } } },
-      yAxis: { type: 'value', scale: true, name: '归一化净值（起点=100）', nameTextStyle: { color: muted, fontSize: 10.6, align: 'left', padding: [0, 0, 0, -23] }, axisLabel: { color: muted, fontSize: 10.3 }, splitLine: { lineStyle: { color: 'rgba(47,55,55,.09)', type: 'dashed' } }, axisLine: { show: false } },
+      yAxis: { type: 'value', scale: true, name: '假设一年前都是100元', nameTextStyle: { color: muted, fontSize: 10.6, align: 'left', padding: [0, 0, 0, -23] }, axisLabel: { color: muted, fontSize: 10.3 }, splitLine: { lineStyle: { color: 'rgba(47,55,55,.09)', type: 'dashed' } }, axisLine: { show: false } },
       series: series
     }, true);
   }
@@ -303,7 +306,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const s = Math.min(a, b), e = Math.max(a, b);
       chart.setOption({ series: [{ markArea: { silent: true, itemStyle: { color: 'rgba(183,134,31,.14)', borderColor: css('--accent'), borderWidth: 1, borderType: 'dashed' }, label: { show: false }, data: bandData(s, e) } }] });
     }
-    zr.on('mousedown', function (e) { if (!chart.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])) return; drag = { a: toIdx(e.offsetX), b: toIdx(e.offsetX) }; preview(drag.a, drag.b); });
+    let touchActive = false;
+    zr.on('mousedown', function (e) { if (touchActive || !chart.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])) return; drag = { a: toIdx(e.offsetX), b: toIdx(e.offsetX) }; preview(drag.a, drag.b); });
     zr.on('mousemove', function (e) { if (!drag) return; drag.b = toIdx(e.offsetX); preview(drag.a, drag.b); });
     function finish() {
       if (!drag) return; const a = Math.min(drag.a, drag.b), b = Math.max(drag.a, drag.b); drag = null;
@@ -311,14 +315,24 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       state.time = { start: a, end: b }; preview(a, b); updateLinked();
     }
     zr.on('mouseup', finish); zr.on('globalout', finish);
+    // Real touch dragging for phones/tablets. Mouse events do not reliably fire for touch on every browser.
+    const dom = chart.getDom();
+    function touchPoint(ev) { const t = ev.touches[0] || ev.changedTouches[0]; const r = dom.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; }
+    dom.addEventListener('touchstart', function (ev) { const p = touchPoint(ev); if (!chart.containPixel({ gridIndex: 0 }, p)) return; ev.preventDefault(); touchActive = true; drag = { a: toIdx(p[0]), b: toIdx(p[0]) }; preview(drag.a, drag.b); }, { passive: false });
+    dom.addEventListener('touchmove', function (ev) { if (!drag) return; ev.preventDefault(); const p = touchPoint(ev); drag.b = toIdx(p[0]); preview(drag.a, drag.b); }, { passive: false });
+    function touchEnd(ev) { if (!drag) return; ev.preventDefault(); finish(); setTimeout(function () { touchActive = false; }, 450); }
+    dom.addEventListener('touchend', touchEnd, { passive: false }); dom.addEventListener('touchcancel', touchEnd, { passive: false });
   }
   function updateLinked() {
     const t = state.time || fullRange(), d0 = dates[t.start], d1 = dates[t.end], muted = css('--muted'), ink = css('--ink'), line = css('--line'), soft = css('--soft');
     const vals = KEYS.map(k => ({ key: k, name: D.indices[k].name, ret: clean((raw[k][t.end] / raw[k][t.start] - 1) * 100) }));
     const best = vals.reduce((a, b) => a.ret > b.ret ? a : b), worst = vals.reduce((a, b) => a.ret < b.ret ? a : b);
     $('linkedTitle').textContent = best.ret <= 0 ? '所选区间：' + worst.name + '表现最弱' : (worst.ret >= 0 ? '所选区间：' + best.name + '领涨' : '所选区间：主要指数表现分化');
+    const allUp = vals.every(v => v.ret > 0), allDown = vals.every(v => v.ret < 0);
+    const list = vals.map(v => v.name + (v.ret > 0 ? '上涨 ' : (v.ret < 0 ? '下跌 ' : '持平 ')) + Math.abs(v.ret).toFixed(2) + '%').join('，');
+    $('linkedSentence').textContent = (allDown ? '假设都从100元出发，这段区间四个指数全部下跌：' : (allUp ? '假设都从100元出发，这段区间四个指数全部上涨：' : '假设都从100元出发，这段区间四个指数有涨有跌：')) + list + '。';
     $('linkedDeck').textContent = d0 + ' → ' + d1 + ' · 由左侧刷选联动 · 统一为区间收益率（%）';
-    $('rangeBadge').textContent = (t.start === 0 && t.end === dates.length - 1) ? '起点=100 · 近一年全区间' : d0 + ' → ' + d1 + ' · ' + (t.end - t.start) + '个收益区间';
+    $('rangeBadge').textContent = (t.start === 0 && t.end === dates.length - 1) ? '假设一年前都是100元 · 近一年全区间' : d0 + ' → ' + d1 + ' · ' + (t.end - t.start) + '个收益区间';
     $('metaDays').textContent = (t.end - t.start) + ' 个收益区间';
     $('metaSSE').textContent = arrow(vals[0].ret) + ' ' + signed(vals[0].ret); $('metaSSE').style.color = tone(vals[0].ret);
     $('metaChi').textContent = arrow(vals[2].ret) + ' ' + signed(vals[2].ret); $('metaChi').style.color = tone(vals[2].ret);
