@@ -161,7 +161,7 @@ h1{margin:0 0 10px;font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spaci
 
     <article class="card index" id="view-index">
       <div class="card-head">
-        <div><h2>上证指数：把最近一段放回两年</h2><p class="card-deck">横轴 = 交易日｜纵轴 = 收盘点位（点），非零起点用于观察趋势</p></div>
+        <div><h2>四大指数：把最近一段放回近两年</h2><p class="card-deck">横轴 = 交易日｜纵轴 = 各指数以2025-01-02收盘为100的折算点位，四条日线同起点</p></div>
         <span class="view-tag">VIEW 03 · 时间上下文</span>
       </div>
       <div class="treemap-tools">
@@ -169,9 +169,9 @@ h1{margin:0 0 10px;font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spaci
         <span class="badge" id="timeRangeBadge">所选区间 —</span>
         <button type="button" class="pill-btn" id="resetTime">恢复近20日</button>
       </div>
-      <div id="indexChart" class="chart" style="height:315px" role="img" aria-label="上证指数近两年收盘点位折线，可拖动刷选时间区间。"></div>
-      <p class="sr-only">上证指数点位折线图，可通过鼠标拖动选择区间，并联动区域表现图。</p>
-      <p class="foot"><b>为何可截断纵轴：</b>这里跟踪指数点位的变化路径，不是比较柱长/面积比例；零点对点位趋势没有意义。纵轴保留非零起点，图上不将视觉高度解读为涨幅倍数。</p>
+      <div id="indexChart" class="chart" style="height:315px" role="img" aria-label="上证指数、深证成指、创业板指、沪深300近两年日线走势，各指数以2025-01-02收盘为100，可拖动刷选时间区间。"></div>
+      <p class="sr-only">四大指数近两年日线折算走势图，四条线同一起点100，可通过鼠标拖动选择区间，并联动右侧区间表现图。</p>
+      <p class="foot"><b>怎么读：</b>四个指数原始点位量级不同，不能直接共用一条原始点位轴；这里都把2025-01-02收盘折算成100，比较两年来各自累计涨跌了多少。纵轴为非零起点的折算值，只表示相对表现，不是实际点位，也不将视觉高度当作收益倍数。悬停可同时看折算值与原始收盘点位。</p>
     </article>
 
     <article class="card linked" id="view-linked">
@@ -212,12 +212,12 @@ h1{margin:0 0 10px;font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spaci
     <dt>理由</dt><dd>长度比较优于角度/面积；计数柱从零起；用完整分布、中位数和均值共同对冲极端值。<span class="rule-chip">R07</span><span class="rule-chip">R17</span><span class="rule-chip">R20</span><span class="rule-chip">R24</span><span class="rule-chip">R28</span></dd>
     <dt>弱化/隐藏</dt><dd>箱内个股身份与精确值；右尾把≥9.5%合箱并含首日暴涨新股，不能把均值单独当“典型股票”。</dd>
   </dl></div>
-  <div class="r-card"><h3><span>VIEW 03</span>上证指数时间线</h3><dl>
-    <dt>图表类型</dt><dd>带直接区间刷选的单线时序图（概览+细节入口）。</dd>
-    <dt>编码映射</dt><dd>横位置 ← 交易日；纵位置 ← 上证收盘点位（点），非零截断纵轴并显式说明；色相不编码数值。</dd>
+  <div class="r-card"><h3><span>VIEW 03</span>四大指数近两年日线</h3><dl>
+    <dt>图表类型</dt><dd>带直接区间刷选的四序列时序图（概览+细节入口），不再只有上证单线。</dd>
+    <dt>编码映射</dt><dd>横位置 ← 交易日；纵位置 ← 各指数以2025-01-02收盘=100的折算点位（同一起点，非零起点轴已显式说明）；色相+图例 ← 四个指数身份（4类，色盲较易区分，不用红绿表达涨跌）。悬停同时给折算值与原始收盘。</dd>
     <dt>交互</dt><dd>按住拖动刷选时间窗，立即更新高亮带、区间读数与VIEW 04；可恢复近20日（Select/Filter/Connect）。<span class="rule-chip">R29</span><span class="rule-chip">R31</span><span class="rule-chip">R32</span></dd>
-    <dt>理由</dt><dd>位置最利于看趋势；股价/指数点位零无意义可用非零纵轴，但须标明；刷选让时间范围成为可操作对象并持续回显。<span class="rule-chip">R07</span><span class="rule-chip">R20</span><span class="rule-chip">R21</span><span class="rule-chip">R24</span><span class="rule-chip">R30</span><span class="rule-chip">R33</span></dd>
-    <dt>弱化/隐藏</dt><dd>仅价格指数，不含股息的总回报；没有在单线里叠加成交量或全市场宽度，避免过载；时间轴全览下细微日内波动不可辨。</dd>
+    <dt>理由</dt><dd>位置最利于看趋势；原始点位量级不同，先统一到共同起点100再比较百分比路径，避免双Y轴或让高点位指数主导；四种身份色配图例与原始点位提示；刷选让时间范围成为可操作对象并持续回显。<span class="rule-chip">R03</span><span class="rule-chip">R07</span><span class="rule-chip">R16</span><span class="rule-chip">R18</span><span class="rule-chip">R20</span><span class="rule-chip">R23</span><span class="rule-chip">R24</span><span class="rule-chip">R30</span><span class="rule-chip">R31</span><span class="rule-chip">R33</span></dd>
+    <dt>弱化/隐藏</dt><dd>纵轴是折算值，不等于原始点位；四个指数均为价格指数，不含股息总回报；没有在同一图叠加成交量或全市场宽度，避免过载；时间轴全览下细微日内波动不可辨。</dd>
   </dl></div>
   <div class="r-card"><h3><span>VIEW 04</span>区间指数收益条形图</h3><dl>
     <dt>图表类型</dt><dd>共享零基线的横向条形图（随刷选重算）。</dd>
@@ -433,19 +433,24 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   }
   function renderIndex(preview) {
     const p = pal(), idx = D.indices.sh000001;
+    const styles = { sh000001: { color: '#57c7ff', width: 2.35 }, sz399001: { color: '#ffc857', width: 2.0 }, sz399006: { color: '#c79bff', width: 2.05 }, sh000300: { color: '#ff94b8', width: 2.0 } };
     if (!charts.index) { charts.index = echarts.init($('indexChart'), null, { renderer: 'canvas' }); attachBrush(charts.index, idx, function (a, b) { state.time = { start: a, end: b }; updateLinked(); refreshBand(); }); }
     const range = preview || state.time || indexDefaults();
+    const series = INDEX_ORDER.map(function (k, n) {
+      const x = D.indices[k], base = x.close[0], norm = x.close.map(function (v) { return +(v / base * 100).toFixed(3); });
+      return { name: x.name, type: 'line', data: norm, showSymbol: false, smooth: false, sampling: 'lttb', lineStyle: { width: styles[k].width, color: styles[k].color }, itemStyle: { color: styles[k].color }, emphasis: { focus: 'series' },
+        markLine: n === 0 ? { silent: true, symbol: 'none', lineStyle: { color: '#8da0ae', width: 1, type: 'dotted', opacity: .75 }, label: { show: false }, data: [{ yAxis: 100 }] } : undefined,
+        markArea: n === 0 && !preview && range ? lineBand(range.start, range.end) : undefined };
+    });
     charts.index.setOption({
-      animationDuration: 400, textStyle: baseText(p),
-      grid: { left: 61, right: 20, top: 26, bottom: 37 },
-      tooltip: { trigger: 'axis', confine: true, backgroundColor: 'rgba(8,17,29,.96)', borderColor: p.line, textStyle: { color: p.text, fontSize: 12 }, axisPointer: { type: 'line', lineStyle: { color: p.focus, opacity: .6 } },
-        formatter: function (a) { const i = a[0].dataIndex; const prev = i > 0 ? idx.close[i - 1] : idx.close[i]; const dd = (idx.close[i] / prev - 1) * 100; return idx.dates[i] + '<br>上证指数收盘 <b>' + fmt.format(idx.close[i]) + '</b> 点<br>较前收盘 <b style="color:' + toneColor(dd) + '">' + arrow(dd) + ' ' + signed(dd) + '</b>'; } },
-      xAxis: { type: 'category', boundaryGap: false, data: idx.dates, axisLine: { lineStyle: { color: p.line } }, axisTick: { show: false }, axisLabel: { color: p.muted, fontSize: 10.5, margin: 11, formatter: function (v, i) { return i === 0 || i === idx.dates.length - 1 || v.slice(5, 7) === '01' && v.slice(8, 10) <= '05' ? v.slice(0, 7) : ''; } }, splitLine: { show: false } },
-      yAxis: { type: 'value', scale: true, name: '点位（点）', nameTextStyle: { color: p.muted, fontSize: 11, padding: [0, 0, 0, -31] }, axisLabel: { color: p.muted, fontSize: 10.5 }, splitLine: { lineStyle: { color: 'rgba(130,158,185,.12)', type: 'dashed' } }, axisLine: { show: false } },
-      series: [{ name: '上证指数', type: 'line', data: idx.close, showSymbol: false, smooth: false, sampling: 'lttb', lineStyle: { width: 2.3, color: p.accent }, itemStyle: { color: p.accent },
-        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(87,199,255,.22)' }, { offset: 1, color: 'rgba(87,199,255,.015)' }]) },
-        markPoint: { symbol: 'circle', symbolSize: 7, silent: true, itemStyle: { color: p.focus, borderColor: p.bg, borderWidth: 2 }, label: { show: false }, data: [{ coord: [idx.dates[idx.close.length - 1], idx.close[idx.close.length - 1]] }] },
-        markArea: !preview && range ? lineBand(range.start, range.end) : undefined }]
+      animationDuration: 400, textStyle: baseText(p), color: INDEX_ORDER.map(function (k) { return styles[k].color; }),
+      grid: { left: 55, right: 20, top: 47, bottom: 35 },
+      legend: { top: 0, left: 0, data: INDEX_ORDER.map(function (k) { return D.indices[k].name; }), icon: 'roundRect', itemWidth: 16, itemHeight: 3, itemGap: 16, textStyle: { color: p.soft, fontSize: 10.5 } },
+      tooltip: { trigger: 'axis', confine: true, backgroundColor: 'rgba(8,17,29,.96)', borderColor: p.line, textStyle: { color: p.text, fontSize: 11.6 }, axisPointer: { type: 'line', lineStyle: { color: p.focus, opacity: .6 } },
+        formatter: function (arr) { const i = arr[0].dataIndex; let h = '<b>' + idx.dates[i] + '</b>　<span style="color:' + p.muted + '">2025-01-02收盘=100</span>'; arr.forEach(function (a) { const k = INDEX_ORDER.find(function (x) { return D.indices[x].name === a.seriesName; }); if (!k) return; h += '<br><span style="color:' + styles[k].color + '">●</span> ' + a.seriesName + '　折算值 <b>' + Number(a.value).toFixed(2) + '</b>　<span style="color:' + p.muted + '">原始收盘 ' + fmt.format(D.indices[k].close[i]) + ' 点</span>'; }); return h; } },
+      xAxis: { type: 'category', boundaryGap: false, data: idx.dates, axisLine: { lineStyle: { color: p.line } }, axisTick: { show: false }, axisLabel: { color: p.muted, fontSize: 10.2, margin: 10, formatter: function (v, i) { return i === 0 || i === idx.dates.length - 1 || v.slice(5, 7) === '01' && v.slice(8, 10) <= '05' ? v.slice(0, 7) : ''; } }, splitLine: { show: false } },
+      yAxis: { type: 'value', scale: true, name: '2025-01-02收盘=100', nameTextStyle: { color: p.muted, fontSize: 10.3, padding: [0, 0, 0, -20] }, axisLabel: { color: p.muted, fontSize: 10.2 }, splitLine: { lineStyle: { color: 'rgba(130,158,185,.12)', type: 'dashed' } }, axisLine: { show: false } },
+      series: series
     }, true);
   }
   function attachBrush(chart, idx, done) {
@@ -457,8 +462,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       return Math.max(0, Math.min(dates.length - 1, Math.round(Number(val))));
     }
     function preview(a, b) { chart.setOption({ series: [{ markArea: lineBand(Math.min(a, b), Math.max(a, b)) }] }); }
+    let touchActive = false;
     zr.on('mousedown', function (e) {
-      if (!chart.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])) return;
+      if (touchActive || !chart.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])) return;
       drag = { anchor: toIdx(e.offsetX), current: toIdx(e.offsetX) };
       preview(drag.anchor, drag.current);
     });
@@ -472,6 +478,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }
     zr.on('mouseup', finish);
     zr.on('globalout', finish);
+    const dom = chart.getDom();
+    function touchPoint(ev) { const t = ev.touches[0] || ev.changedTouches[0]; const r = dom.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; }
+    dom.addEventListener('touchstart', function (ev) { const p = touchPoint(ev); if (!chart.containPixel({ gridIndex: 0 }, p)) return; ev.preventDefault(); touchActive = true; drag = { anchor: toIdx(p[0]), current: toIdx(p[0]) }; preview(drag.anchor, drag.current); }, { passive: false });
+    dom.addEventListener('touchmove', function (ev) { if (!drag) return; ev.preventDefault(); const p = touchPoint(ev); drag.current = toIdx(p[0]); preview(drag.anchor, drag.current); }, { passive: false });
+    function touchEnd(ev) { if (!drag) return; ev.preventDefault(); finish(); setTimeout(function () { touchActive = false; }, 450); }
+    dom.addEventListener('touchend', touchEnd, { passive: false }); dom.addEventListener('touchcancel', touchEnd, { passive: false });
   }
   function refreshBand() {
     if (!charts.index || !state.time) return;
@@ -484,7 +496,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     const sse = vals[0].ret, chi = vals[2].ret;
     $('timeRangeBadge').textContent = d0 + ' → ' + d1 + ' · ' + (t.end - t.start) + ' 个收益区间';
     $('linkedDeck').textContent = d0 + ' → ' + d1 + ' · 由时间刷选联动 · 统一为区间收益率（%）';
-    $('rangeDays').textContent = (t.end - t.start) + ' 个';
+    // Inclusive trading sessions covered by the selected start/end closes.
+    // The number of return intervals is one fewer and is shown separately in the badge.
+    $('rangeDays').textContent = (t.end - t.start + 1) + ' 天';
     $('rangeSSE').textContent = arrow(sse) + ' ' + signed(sse); $('rangeSSE').style.color = toneColor(sse);
     $('rangeChi').textContent = arrow(chi) + ' ' + signed(chi); $('rangeChi').style.color = toneColor(chi);
     const min = vals.reduce((a, b) => a.ret < b.ret ? a : b), max = vals.reduce((a, b) => a.ret > b.ret ? a : b);
