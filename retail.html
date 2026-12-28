@@ -47,6 +47,7 @@ h1 .num{color:var(--down);font-family:"Bahnschrift","Microsoft YaHei",sans-serif
 .risk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}
 .risk{border:1px solid #ded8c7;background:var(--paper2);border-radius:13px;padding:11px 12px}.risk span{display:block;font-size:10.8px;color:var(--muted);line-height:1.5;margin-bottom:2px}.risk strong{font:700 21px/1.3 "Bahnschrift","Microsoft YaHei",sans-serif;letter-spacing:-.01em}.risk small{display:block;font-size:10.3px;color:var(--muted);line-height:1.45;margin-top:1px}
 .pos{color:var(--up)!important}.neg{color:var(--down)!important}.flat{color:var(--flat)!important}
+.risk strong#riskExcess{font-size:18px;white-space:nowrap;letter-spacing:-.025em}
 .divider{display:flex;align-items:center;gap:12px;margin:20px 0 9px}.divider span{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.03em}.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
 .foot{font-size:11.3px;color:var(--muted);line-height:1.72;margin:9px 0 0}.foot b{color:var(--soft)}
 .takeaway{margin-top:17px;border-radius:var(--radius);background:linear-gradient(145deg,#143f45,#1f5d60);color:#f7f3e8;padding:25px 28px 24px;box-shadow:0 17px 40px rgba(21,63,68,.2);position:relative;overflow:hidden}
@@ -106,7 +107,7 @@ h1 .num{color:var(--down);font-family:"Bahnschrift","Microsoft YaHei",sans-serif
     <div class="story-inline"><span>↗</span><span id="priceStory"><b>持有期内：</b>收盘高点 403.80 元出现在 2026-08-05，之后最低收盘 199.58 元出现在 2026-12-09；从高点回落到低点，区间最大回撤为 −50.6%。这些是价格路径的事实，不代表未来会继续同方向。</span></div>
     <div class="risk-grid" aria-live="polite" aria-label="所选区间风险摘要">
       <div class="risk"><span>所选区间涨跌</span><strong id="riskReturn" class="neg">—</strong><small id="riskDates">—</small></div>
-      <div class="risk"><span>区间最大回撤</span><strong id="riskMdd" class="neg">—</strong><small>收盘价口径 · 峰谷最大跌幅</small></div>
+      <div class="risk"><span>区间最大回撤</span><strong id="riskMdd" class="neg">—</strong><small>大白话：从阶段最高点持有到之后最低点，最多曾跌去多少（按收盘价）</small></div>
       <div class="risk"><span>同期沪深300</span><strong id="riskBench">—</strong><small>同一日期区间 · 价格指数</small></div>
       <div class="risk"><span>相对沪深300</span><strong id="riskExcess">—</strong><small>区间收益之差 · 非风险调整</small></div>
     </div>
@@ -310,7 +311,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     const chart = charts.price, zr = chart.getZr(), dates = focus.date; let drag = null;
     function toIdx(px) { let v = chart.convertFromPixel({ xAxisIndex: 0 }, px); if (Array.isArray(v)) v = v[0]; if (typeof v === 'string') { const j = dates.indexOf(v); if (j >= 0) return j; v = Number(v); } return Math.max(0, Math.min(dates.length - 1, Math.round(Number(v)))); }
     function preview(a, b) { chart.setOption({ series: [{ markArea: bandStyle(Math.min(a, b), Math.max(a, b), { focus: css('--focus') }) }] }); }
-    zr.on('mousedown', function (e) { if (!chart.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])) return; drag = { a: toIdx(e.offsetX), b: toIdx(e.offsetX) }; preview(drag.a, drag.b); });
+    let touchActive = false;
+    zr.on('mousedown', function (e) { if (touchActive || !chart.containPixel({ gridIndex: 0 }, [e.offsetX, e.offsetY])) return; drag = { a: toIdx(e.offsetX), b: toIdx(e.offsetX) }; preview(drag.a, drag.b); });
     zr.on('mousemove', function (e) { if (!drag) return; drag.b = toIdx(e.offsetX); preview(drag.a, drag.b); });
     function finish() {
       if (!drag) return; const a = Math.min(drag.a, drag.b), b = Math.max(drag.a, drag.b); drag = null;
@@ -318,6 +320,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       state.range = { start: a, end: b }; updateRange();
     }
     zr.on('mouseup', finish); zr.on('globalout', finish);
+    const dom = chart.getDom();
+    function touchPoint(ev) { const t = ev.touches[0] || ev.changedTouches[0]; const r = dom.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; }
+    dom.addEventListener('touchstart', function (ev) { const p = touchPoint(ev); if (!chart.containPixel({ gridIndex: 0 }, p)) return; ev.preventDefault(); touchActive = true; drag = { a: toIdx(p[0]), b: toIdx(p[0]) }; preview(drag.a, drag.b); }, { passive: false });
+    dom.addEventListener('touchmove', function (ev) { if (!drag) return; ev.preventDefault(); const p = touchPoint(ev); drag.b = toIdx(p[0]); preview(drag.a, drag.b); }, { passive: false });
+    function touchEnd(ev) { if (!drag) return; ev.preventDefault(); finish(); setTimeout(function () { touchActive = false; }, 450); }
+    dom.addEventListener('touchend', touchEnd, { passive: false }); dom.addEventListener('touchcancel', touchEnd, { passive: false });
   }
   function updateRange() {
     const s = state.range.start, e = state.range.end, st = rangeStats(s, e), p = { focus: css('--focus') };
@@ -328,7 +336,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     $('riskDates').textContent = dateAt(s) + ' → ' + dateAt(e) + ' · ' + (e - s + 1) + '个价格点';
     $('riskMdd').textContent = '▼ ' + (st.mdd * 100).toFixed(2) + '%'; $('riskMdd').style.color = css('--down');
     $('riskBench').textContent = arrow(st.bench) + ' ' + (st.bench > 0 ? '+' : '') + st.bench.toFixed(2) + '%'; $('riskBench').style.color = tone(st.bench);
-    $('riskExcess').textContent = (st.excess > 0 ? '+' : '') + st.excess.toFixed(2) + ' 个百分点'; $('riskExcess').style.color = tone(st.excess);
+    $('riskExcess').textContent = (st.excess > 0 ? '+' : '') + st.excess.toFixed(2) + '个百分点'; $('riskExcess').style.color = tone(st.excess);
     if (charts.price) charts.price.setOption({ series: [{ markArea: bandStyle(s, e, p), markPoint: { symbol: 'circle', symbolSize: 8, silent: true, label: { show: true, color: '#765015', fontSize: 10.3, lineHeight: 15.5, fontFamily: FONT, backgroundColor: 'rgba(255,253,247,.92)', borderColor: '#e2c88d', borderWidth: 1, borderRadius: 6, padding: [4, 6] }, data: pointData(st, p) } }] });
     renderVolume(s, e);
   }
